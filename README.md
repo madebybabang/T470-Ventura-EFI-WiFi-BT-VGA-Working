@@ -1,6 +1,6 @@
 ![macOS](https://img.shields.io/badge/macOS-Ventura%2013.7.8-blue)
 ![OpenCore](https://img.shields.io/badge/OpenCore-0.8.8-green)
-![Version](https://img.shields.io/badge/Version-v1.2--stable-orange)
+![Version](https://img.shields.io/badge/Version-v1.3--stable-orange)
 ![Status](https://img.shields.io/badge/Status-Working-brightgreen)
 
 # T470-Ventura-EFI-WiFi-BT-VGA-Working
@@ -36,15 +36,15 @@ The ultimate OpenCore EFI for ThinkPad T470 running Ventura. Fixes the infamous 
 **The ultimate OpenCore EFI for ThinkPad T470 running macOS Ventura.** 
 This configuration was heavily tested and modified to fix the most common (and frustrating) Hackintosh issues on this specific laptop.
 
-## 🆕 What's New in v1.2-stable
-*   **Battery & Sensor Conflict Fix**: Disabled `ACPIMonitor.kext` & `ACPIPoller.kext` (conflicting with `VirtualSMC`) and disabled legacy `TP-BAT`/`Mutex` ACPI patches + `SSDT-BATX.aml` in favor of `ECEnabler.kext` + `SMCBatteryManager.kext`.
-*   **Kext & Driver Cleanup**: Disabled redundant kexts (`SATA-100-series-unsupported`, `XHCI-unsupported`, `NoTouchID`, `RTCMemoryFixup`, `SystemProfilerMemoryFixup`) and unnecessary UEFI drivers (`NvmExpressDxe`, `Ps2KeyboardDxe`, `Ps2MouseDxe`) in `config.plist` while keeping `-v` verbose boot enabled.
+## 🆕 What's New in v1.3-stable
+*   **Kext Updates to Latest Stable Releases**: Updated core kexts to their latest versions: `Lilu` v1.7.2, `VirtualSMC` v1.3.8, `WhateverGreen` v1.7.1, `AppleALC` v1.9.8, and `AirportItlwm` v2.3.0.
+*   **Optimized Kext Ingestion Order**: Re-ordered kexts in `config.plist` (placing `WhateverGreen` & `AppleALC` right after `VirtualSMC`, and grouping Bluetooth kexts `BlueToolFixup`, `IntelBluetoothFirmware`, & `IntelBTPatcher`) to guarantee 100% stable initialization and prevent Bluetooth NULL state issues on Ventura cold boots.
 
 ## 🔥 What's Fixed in this EFI:
 *   **Bluetooth**: Fixed the infamous `NULL` state and crash loops. Bluetooth works perfectly out of the box.
 *   **External Display (VGA)**: Fixed HDMI-to-VGA monitor detection using a custom `framebuffer` patch.
 *   **Trackpad**: Fixed two-finger scroll and gestures (switched to `VoodooPS2Trackpad` for better compatibility).
-*   **Wi-Fi**: Working flawlessly using `AirportItlwm` v2.2.0 (Native UI, no HeliPort needed).
+*   **Wi-Fi**: Working flawlessly using `AirportItlwm` v2.3.0 (Native UI, no HeliPort needed).
 
 ## 💻 Hardware Specifications
 *   **Laptop**: Lenovo ThinkPad T470
